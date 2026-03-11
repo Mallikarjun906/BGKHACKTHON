@@ -1,0 +1,10 @@
+const express = require("express");
+const r = express.Router();
+const c = require("../controllers/reportController");
+const { protect } = require("../middleware/authMiddleware");
+const { authorizeRoles } = require("../middleware/roleMiddleware");
+r.use(protect);
+r.post("/submit", authorizeRoles("student"), c.submitReport);
+r.get("/student/:studentId", authorizeRoles("student", "faculty_mentor", "company_mentor"), c.getByStudent);
+r.get("/:reportId", authorizeRoles("student", "faculty_mentor", "company_mentor"), c.getById);
+module.exports = r;

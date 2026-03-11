@@ -1,0 +1,15 @@
+const express = require("express");
+const r = express.Router();
+const c = require("../controllers/companyController");
+const { protect } = require("../middleware/authMiddleware");
+const { isCompanyMentor } = require("../middleware/roleMiddleware");
+r.use(protect, isCompanyMentor);
+r.get("/profile", c.getProfile);
+r.put("/profile", c.updateProfile);
+r.get("/interns", c.getInterns);
+r.get("/intern/:studentId", c.getInternById);
+r.post("/assign-intern", c.assignIntern);
+r.post("/verify-internship", c.verifyInternship);
+r.get("/reports", c.getWeeklyReports);
+r.post("/feedback", c.submitFeedback);
+module.exports = r;
